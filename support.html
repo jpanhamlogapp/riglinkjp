@@ -86,6 +86,27 @@
     <li><strong>表示モード</strong>: システムに合わせる / ライト / ダーク</li>
     <li><strong>文字の大きさ</strong>: 標準 / 大 / 特大 / 最大(アプリの中の文字が大きくなります。macOS の設定とは別です)</li>
   </ul>
+  <h2>iPad・iPhone 連携(ライト以上)</h2>
+  <p>iPad・iPhone 用の RigLink JP(無料)で、Mac の RigLink JP の状態を表示できます。表示専用で、iPad・iPhone から無線機は操作できません。</p>
+  <ol>
+    <li>iPad・iPhone に「RigLink JP」を入れ、Mac と同じ Wi-Fi につなぎます。</li>
+    <li>Mac の RigLink JP のサイドバーで「iPad・iPhone 連携」を開き、スイッチをオンにします。</li>
+    <li>「QR コードを表示」を押し、iPad・iPhone のアプリで「QR コードを読み取る」を押して読み取ります。カメラを使わない場合は、Mac を選んで、QR コードの下の 26 文字を入力します。</li>
+  </ol>
+  <ul>
+    <li><strong>表示されるもの</strong>: 周波数、モード、送信・受信、出力、メーター(S・PO・SWR・ALC)、WSJT-X の状態とデコードの一覧、直近の交信</li>
+    <li><strong>状態の表示</strong>: 受信中 / 古い表示(5 秒以上更新がないとき) / 切断(最後の値をグレーで表示)</li>
+    <li>同時に接続できるのは 2 台までです。アプリが前面にあるときだけ接続します。</li>
+    <li>Mac が手元にないときは、「デモ表示を見る」で架空のデータの画面を確かめられます。</li>
+  </ul>
+  <p><strong>うまくつながらないとき</strong></p>
+  <ul>
+    <li>Mac と同じ Wi-Fi につながっているか、Mac 側の「iPad・iPhone 連携」がオンか、プランがライト以上かを確かめます。</li>
+    <li>iPad・iPhone の「設定」→「プライバシーとセキュリティ」→「ローカルネットワーク」で RigLink JP を許可します。</li>
+    <li>「鍵が一致しません」と出たときは、ペアリングを解除して、QR コードを読み取り直します(Mac で鍵を作り直した場合など)。</li>
+  </ul>
+  <h2>接続が切れたとき</h2>
+  <p>無線機との接続が切れると、「運用」の画面に復旧の手順が表示されます。手順に沿って、USB ケーブル・無線機の電源・ポートを確かめてから、接続し直してください。</p>
   <h2>画面</h2>
   <p>バージョン 1.0 の画面です(YAESU FT-891M に接続し、受信だけで撮影)。</p>
   <figure class="shot"><img src="images/v10_operation.jpg" width="1440" height="900" loading="lazy" alt="運用"><figcaption><strong>運用</strong>:接続から WSJT-X の許可、ログまでの状態を上から順に確かめられます。</figcaption></figure>
@@ -165,8 +186,29 @@
     <li><strong>Appearance</strong>: match the system, light, or dark</li>
     <li><strong>Text size</strong>: standard, large, extra large, or largest (this enlarges text inside the app and is separate from the macOS setting)</li>
   </ul>
+  <h2>iPad &amp; iPhone Link (Lite or higher)</h2>
+  <p>RigLink JP for iPad and iPhone (free) shows the status of RigLink JP on your Mac. It is view only: the radio cannot be operated from iPad or iPhone.</p>
+  <ol>
+    <li>Install "RigLink JP" on your iPad or iPhone and join the same Wi-Fi as your Mac.</li>
+    <li>In RigLink JP on your Mac, open "iPad &amp; iPhone Link" in the sidebar and turn it on.</li>
+    <li>Click "Show QR Code" and scan it with "Scan QR Code" in the iPad or iPhone app. Without the camera, choose your Mac and enter the 26 characters shown below the QR code.</li>
+  </ol>
+  <ul>
+    <li><strong>What it shows</strong>: frequency, mode, TX/RX, power, meters (S, PO, SWR, ALC), WSJT-X status and decode list, and the latest QSO</li>
+    <li><strong>Status</strong>: live, stale (no update for 5 seconds or more), or disconnected (the last values are shown in grey)</li>
+    <li>Up to two devices can connect at a time. The app connects only while it is in the foreground.</li>
+    <li>Without your Mac nearby, "View Demo" shows the screen with fictional data.</li>
+  </ul>
+  <p><strong>If it does not connect</strong></p>
+  <ul>
+    <li>Check that the device is on the same Wi-Fi as your Mac, that "iPad &amp; iPhone Link" is on, and that your plan is Lite or higher.</li>
+    <li>On the iPad or iPhone, allow RigLink JP in Settings &gt; Privacy &amp; Security &gt; Local Network.</li>
+    <li>If a key mismatch is shown, unpair and scan the QR code again (for example after recreating the key on your Mac).</li>
+  </ul>
+  <h2>When the connection is lost</h2>
+  <p>When the connection to the radio is lost, the Operation screen shows recovery steps. Follow them to check the USB cable, the radio's power and the port, then connect again.</p>
   <h2>Screens</h2>
-  <p>Screens from version 1.0, connected to a Yaesu FT-891M in receive only. Version 1.0 is shown in Japanese; English display is planned for the next update.</p>
+  <p>Screens from version 1.0, connected to a Yaesu FT-891M in receive only. The screens are shown in Japanese; from version 1.0.1 the app also displays in English, following your Mac's language setting.</p>
   <figure class="shot"><img src="images/v10_operation.jpg" width="1440" height="900" loading="lazy" alt="Operation"><figcaption><strong>Operation</strong>: Check each step in order, from the connection to the WSJT-X permission and the log.</figcaption></figure>
   <figure class="shot"><img src="images/v10_dashboard.jpg" width="1440" height="900" loading="lazy" alt="Dashboard"><figcaption><strong>Dashboard</strong>: Frequency, mode and meters in large type (meters are the raw values read from the radio).</figcaption></figure>
   <figure class="shot"><img src="images/v10_rigcontrol.jpg" width="1440" height="900" loading="lazy" alt="Rig Control"><figcaption><strong>Rig Control</strong>: Change frequency, mode, filters and more from your Mac (Lite or higher).</figcaption></figure>
