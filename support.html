@@ -105,6 +105,25 @@
     <li>iPad・iPhone の「設定」→「プライバシーとセキュリティ」→「ローカルネットワーク」で RigLink JP を許可します。</li>
     <li>「鍵が一致しません」と出たときは、ペアリングを解除して、QR コードを読み取り直します(Mac で鍵を作り直した場合など)。</li>
   </ul>
+  <h2>DitLog 連携(ライト以上。バージョン 1.0.2 から)</h2>
+  <p>同じ Mac の DitLog(CW デコーダー。同じ開発者の別アプリ)に、無線機の周波数・モード・送信中かどうかを渡します。DitLog から無線機を操作することはできません。</p>
+  <ol>
+    <li>RigLink JP の「ログ連携」の画面の下にある「DitLog に無線機の状態を渡す」をオンにします。</li>
+    <li>DitLog(Mac 版 1.3.1 以降)の「設定」で「RigLink JP と連携する」をオンにします。</li>
+    <li>DitLog の「CW デコーダー」の画面に無線機の周波数とモードが表示され、ログの周波数に自動で入ります。</li>
+  </ol>
+  <ul>
+    <li>受け渡しは同じ Mac の中の共有フォルダ(App Group)で行い、ネットワークは使いません。</li>
+    <li>RigLink JP のウォーターフォールと DitLog の解読は、同じ音声入力(Digirig DR-891 の USB 音声)を同時に使えます。</li>
+    <li>DitLog は、設定したトーン(300〜1200 Hz)の付近の音を解読します。CW の音がその高さになるように、無線機の周波数を合わせてください。ウォーターフォールで信号の位置を確かめられます。</li>
+  </ul>
+  <h2>メニューの編集と、出力を変えるときの注意(バージョン 1.0.2 から)</h2>
+  <ul>
+    <li>「メニュー」の画面の「編集」で、送信に関わる項目も変更できます。書き込む前に、項目名と「現在値 → 新しい値」を確かめる画面が出ます。書き込んだあとは、無線機から読み直して確かめます。送信していないときだけ書き込めます。</li>
+    <li>次の 9 項目は変更できません(「送信関連・変更不可」と表示されます): 04-04、16-23、05-13、05-17、08-04、09-04、07-07、11-07、10-11。自動で送信が始まる項目、日本のアマチュアバンド外で送信できるようになる項目、送信の周波数がずれる項目、BFO の項目です。</li>
+    <li>出力の項目(16-01〜16-06)を変えるときは、「許可されている出力を確認の上、設定を行なってください。」という注意が出ます。CSV の読み込みで出力が変わるときも同じです。RigLink JP は出力の上限を設けていません。無線局免許状などで許可されている範囲で設定してください。</li>
+    <li>WSJT-X 連携での送信時の出力の上限(接続プロファイルの「デジタル運用の出力上限」)は、これまでどおり働きます。</li>
+  </ul>
   <h2>接続が切れたとき</h2>
   <p>無線機との接続が切れると、「運用」の画面に復旧の手順が表示されます。手順に沿って、USB ケーブル・無線機の電源・ポートを確かめてから、接続し直してください。</p>
   <h2>画面</h2>
@@ -124,7 +143,7 @@
   <h2>プラン(自動更新の購読)</h2>
   <ul>
     <li>無料: 接続・ダッシュボード・診断・バンド情報・設定アシスタント・メニューの読み出し・周波数とメーターの表示</li>
-    <li>ライト(月額 ¥400 / 年額 ¥4,000): リグ操作・指定範囲スキャン・ウォーターフォール・HamLogJP へのログ転送・運用ログの読み込み・メニュー CSV の読み込み</li>
+    <li>ライト(月額 ¥400 / 年額 ¥4,000): リグ操作・指定範囲スキャン・ウォーターフォール・HamLogJP へのログ転送・運用ログの読み込み・メニュー CSV の読み込み・iPad・iPhone 連携・DitLog 連携</li>
     <li>プロ(月額 ¥700 / 年額 ¥7,000): ライトの全部と WSJT-X 連携・フィルター既定値の復元</li>
     <li>上の金額は日本での価格です。日本以外では、その国・地域の通貨と価格になります(購読の前に App Store の画面に表示されます)。各プランとも最初の 2 週間は無料です(初めての方のみ)。購読は自動で更新されます。更新の 24 時間前までに解約すれば料金はかかりません。解約は「システム設定」→ Apple アカウント →「メディアと購入」→「サブスクリプション」、または App Store のアカウントから行えます。</li>
     <li>購読が終わっても、運用ログの書き出しは無料で使えます。</li>
@@ -205,6 +224,25 @@
     <li>On the iPad or iPhone, allow RigLink JP in Settings &gt; Privacy &amp; Security &gt; Local Network.</li>
     <li>If a key mismatch is shown, unpair and scan the QR code again (for example after recreating the key on your Mac).</li>
   </ul>
+  <h2>DitLog Link (Lite or higher; from version 1.0.2)</h2>
+  <p>Shares the radio's frequency, mode and transmit state with DitLog (a CW decoder; a separate app from the same developer) on the same Mac. DitLog cannot operate the radio.</p>
+  <ol>
+    <li>In RigLink JP, open Log Link and turn on "Share radio status with DitLog" at the bottom of the screen.</li>
+    <li>In DitLog (Mac version 1.3.1 or later), open Settings and turn on "Link with RigLink JP".</li>
+    <li>DitLog's CW Decoder screen shows the radio's frequency and mode, and the frequency is filled in for the log.</li>
+  </ol>
+  <ul>
+    <li>The data is passed through a shared folder (App Group) on the same Mac. No network is used.</li>
+    <li>The RigLink JP waterfall and the DitLog decoder can use the same audio input (the Digirig DR-891 USB audio) at the same time.</li>
+    <li>DitLog decodes audio near its tone setting (300–1200 Hz). Tune the radio so that the CW note falls at that pitch; the waterfall shows where the signal is.</li>
+  </ul>
+  <h2>Editing menu items and the output power notice (from version 1.0.2)</h2>
+  <ul>
+    <li>In the Menu screen, Edit now also works for transmit-related items. Before writing, the app shows the item name and "current value → new value" for confirmation, then reads the value back from the radio. Items can be written only while the radio is not transmitting.</li>
+    <li>These 9 items cannot be changed: 04-04, 16-23, 05-13, 05-17, 08-04, 09-04, 07-07, 11-07 and 10-11. They would start automatic transmission, allow transmitting outside the Japanese amateur bands, or shift the transmit frequency; the BFO items are also locked.</li>
+    <li>When you change an output power item (16-01 to 16-06), the app shows the notice "Check the output power you are licensed for before changing this setting." The same notice appears when a CSV import changes output power. RigLink JP does not impose a power limit; set a value within what your licence permits.</li>
+    <li>The output limit for transmitting through the WSJT-X integration (the digital-mode output limit in the connection profile) works as before.</li>
+  </ul>
   <h2>When the connection is lost</h2>
   <p>When the connection to the radio is lost, the Operation screen shows recovery steps. Follow them to check the USB cable, the radio's power and the port, then connect again.</p>
   <h2>Screens</h2>
@@ -218,7 +256,7 @@
   <h2>Plans (auto-renewable subscriptions)</h2>
   <ul>
     <li>Free: connection, dashboard, diagnostics, band info, setup assistant, menu reading, frequency and meter display</li>
-    <li>Lite (US$1.99/month or US$24.99/year in the United States; ¥400/month or ¥4,000/year in Japan): rig control, range scan, waterfall, log transfer to HamLogJP, operating log import, menu CSV import</li>
+    <li>Lite (US$1.99/month or US$24.99/year in the United States; ¥400/month or ¥4,000/year in Japan): rig control, range scan, waterfall, log transfer to HamLogJP, operating log import, menu CSV import, iPad &amp; iPhone Link, DitLog Link</li>
     <li>Pro (US$3.99/month or US$39.99/year in the United States; ¥700/month or ¥7,000/year in Japan): everything in Lite plus WSJT-X integration and filter default restore</li>
     <li>Prices are charged in your local currency and vary by country or region. The App Store shows the price for your region before you subscribe.</li>
     <li>Each plan starts with a 2-week free trial for new subscribers. Subscriptions renew automatically unless cancelled at least 24 hours before renewal. Manage or cancel in your Apple Account subscriptions.</li>

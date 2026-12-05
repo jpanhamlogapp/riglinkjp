@@ -33,7 +33,7 @@
     <nav style="margin-top:12px;font-size:.9rem"><a href="index.html">概要</a><a href="support.html">取扱説明書</a><a href="privacy.html">プライバシー</a></nav>
   </header>
 
-  <p class="sub">最終更新 / Last updated: 2026-11-29</p>
+  <p class="sub">最終更新 / Last updated: 2026-12-06</p>
 
   <div class="lang">日本語</div>
   <p>RigLink JP(以下「本アプリ」)は、Mac と YAESU FT-891 / FT-891M をつなぎ、CAT 制御と WSJT-X での運用を手助けするアプリです。本アプリの開発者は、利用者のプライバシーを尊重し、次のとおり取り扱います。</p>
@@ -67,6 +67,10 @@
     <li>交信ログアプリ HamLogJP(同じ開発者)へ交信を送るときは、同じ Mac の中の共有フォルダ(App Group)を使います。送るのは交信の記録(コールサイン・日時・周波数・モード・レポートなど)と、自局の基本情報の読み込みだけです。</li>
   </ul>
 
+  <h2>DitLog との連携</h2>
+  <ul>
+    <li>「DitLog に無線機の状態を渡す」をオンにすると、同じ Mac の中の共有フォルダ(App Group)に、無線機の周波数・モード・送信中かどうか・機種名・接続しているかどうかを書きます。CW デコーダーアプリ DitLog(同じ開発者)がこれを読みます。コールサインや交信の記録は書きません。ネットワークは使いません。</li>
+  </ul>
   <h2>iPad・iPhone 連携</h2>
   <ul>
     <li>Mac の RigLink JP で「iPad・iPhone 連携」をオンにしたときだけ、同じネットワーク(Wi-Fi)の中で、ペアリングした iPad・iPhone へ無線機の状態(周波数・モード・送受信・出力・メーター・WSJT-X の状態・直近の交信)を送ります。通信は暗号化され、開発者や外部のサーバーには送られません。</li>
@@ -110,6 +114,8 @@
   <p>Connection settings, the operating log, the CAT bridge activity record and settings such as filter defaults are stored on this Mac only. The operating log is exported only to a location you choose.</p>
   <h2>Integration with HamLogJP</h2>
   <p>To send QSOs to HamLogJP (same developer), the App uses a shared folder (App Group) on the same Mac. Only QSO records (call sign, time, frequency, mode, reports, etc.) are passed, and basic station information is read from HamLogJP.</p>
+  <h2>Integration with DitLog</h2>
+  <p>When "Share radio status with DitLog" is on, the App writes the radio's frequency, mode, transmit state, model name and connection state to a shared folder (App Group) on the same Mac, where our CW decoder app DitLog (same developer) reads it. No call signs or QSO records are written, and no network is used.</p>
   <h2>iPad &amp; iPhone Link</h2>
   <ul>
     <li>Only while "iPad &amp; iPhone Link" is turned on in RigLink JP for Mac, the radio status (frequency, mode, TX/RX, power, meters, WSJT-X status, latest QSO) is sent to paired iPads and iPhones on the same local network (Wi-Fi). The communication is encrypted and is never sent to the developer or to any server.</li>
