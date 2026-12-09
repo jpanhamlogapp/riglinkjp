@@ -124,6 +124,30 @@
     <li>出力の項目(16-01〜16-06)を変えるときは、「許可されている出力を確認の上、設定を行なってください。」という注意が出ます。CSV の読み込みで出力が変わるときも同じです。RigLink JP は出力の上限を設けていません。無線局免許状などで許可されている範囲で設定してください。</li>
     <li>WSJT-X 連携での送信時の出力の上限(接続プロファイルの「デジタル運用の出力上限」)は、これまでどおり働きます。</li>
   </ul>
+  <h2>帯域幅(WIDTH)の操作(バージョン 1.0.3 から。FT-891)</h2>
+  <ul>
+    <li>「リグ操作」の「基本操作」タブに、帯域幅の調整のスイッチと帯域幅の選択を置きました(これまでどおり「フィルター」タブにもあります)。</li>
+    <li>DATA モード(FT8 など)でも、ナロー(NAR)がオフのときは帯域幅を変えられるようになりました。FT8 では 3000 Hz が目安です。</li>
+    <li>書き込んだあとは、無線機から読み直して確かめます。送信には関わらない受信側の設定です。</li>
+  </ul>
+  <h2>設定を名前を付けて保存・呼び出し(バージョン 1.0.3 から)</h2>
+  <ul>
+    <li>「リグ操作」の「基本操作」タブと「フィルター」タブの「名前を付けて保存・呼び出し」で、いまの設定に名前を付けて保存できます(例: 40m CW、40m FT8 国内)。</li>
+    <li>保存する内容は、フィルター・ノイズ対策・AGC・IPO・ATT です。「周波数とモードも保存する」をオンにすると、周波数とモードも保存します。保存は読むだけで、無線機には書きません。</li>
+    <li>「呼び出す…」を押すと確認の画面が出ます。呼び出すと、モード → 周波数 → 各項目 の順に 1 項目ずつ書き込み、読み戻して確かめます。失敗した時点で止めます。</li>
+    <li>送信中・WSJT-X の操作の許可中・ATAS の同調中は書き込みません。送信に関わる設定(出力など)は含みません。</li>
+    <li>保存した設定はこの Mac の中だけに保存します。</li>
+  </ul>
+  <h2>相手のグリッドロケーターを補う(バージョン 1.0.3 から)</h2>
+  <ul>
+    <li>WSJT-X から届いた交信の記録に相手のグリッドロケーターが無いとき(相手がグリッドを送らずに呼んできたときなど)、RigLink JP が覚えている値で補います。</li>
+    <li>覚えるのは、WSJT-X の受信に出た「CQ コールサイン グリッド」などの本文から読み取ったコールサインとグリッド(4 文字)です。無ければ、同じ局との過去の交信のグリッドを使います。</li>
+    <li>WSJT-X が記録したグリッドは変えません。</li>
+    <li>「/」の付くコールサイン(移動運用など)は、交信の前後 30 分以内の受信・交信だけを使います。</li>
+    <li>覚えるのは、RigLink JP が起動していて WSJT-X の受信を受け取っていた間の分だけです。受信の記録はこの Mac の中だけに保存し(最大 5000 局・90 日)、外部には送りません。</li>
+    <li>補ったグリッドは、「ログ連携」の一覧のグリッドの欄に「補完」と表示されます。一覧の下に、受信で覚えている局の数が出ます。</li>
+    <li>補えなかった交信は、グリッドが空のまま HamLogJP へ送られます。</li>
+  </ul>
   <h2>接続が切れたとき</h2>
   <p>無線機との接続が切れると、「運用」の画面に復旧の手順が表示されます。手順に沿って、USB ケーブル・無線機の電源・ポートを確かめてから、接続し直してください。</p>
   <h2>画面</h2>
@@ -242,6 +266,30 @@
     <li>These 9 items cannot be changed: 04-04, 16-23, 05-13, 05-17, 08-04, 09-04, 07-07, 11-07 and 10-11. They would start automatic transmission, allow transmitting outside the Japanese amateur bands, or shift the transmit frequency; the BFO items are also locked.</li>
     <li>When you change an output power item (16-01 to 16-06), the app shows the notice "Check the output power you are licensed for before changing this setting." The same notice appears when a CSV import changes output power. RigLink JP does not impose a power limit; set a value within what your licence permits.</li>
     <li>The output limit for transmitting through the WSJT-X integration (the digital-mode output limit in the connection profile) works as before.</li>
+  </ul>
+  <h2>Bandwidth (WIDTH) control (from version 1.0.3; FT-891)</h2>
+  <ul>
+    <li>The Basic tab of Rig Control now has the bandwidth switch and the bandwidth selector (they remain on the Filter tab as before).</li>
+    <li>In DATA modes (FT8 and others) the bandwidth can now be changed while Narrow (NAR) is off. About 3000 Hz is typical for FT8.</li>
+    <li>After writing, the app reads the value back from the radio. This is a receive-side setting and does not affect transmitting.</li>
+  </ul>
+  <h2>Saving and recalling settings by name (from version 1.0.3)</h2>
+  <ul>
+    <li>In Rig Control, the Basic and Filter tabs have "Save and Recall Named Settings". Save the current settings under a name such as "40m CW" or "40m FT8".</li>
+    <li>Saved items are the filter, noise reduction, AGC, IPO and ATT settings. Turn on "Also save frequency and mode" to include them. Saving only reads from the radio.</li>
+    <li>Recall shows a confirmation first. It then writes mode → frequency → each item one at a time, reading each back, and stops at the first failure.</li>
+    <li>Nothing is written while transmitting, while WSJT-X control is permitted, or while ATAS is tuning. Transmit-related settings such as output power are not included.</li>
+    <li>Saved settings are stored on this Mac only.</li>
+  </ul>
+  <h2>Filling in the other station's grid locator (from version 1.0.3)</h2>
+  <ul>
+    <li>When a contact logged by WSJT-X has no grid locator for the other station (for example, the station called you without sending a grid), RigLink JP fills it in from what it has remembered.</li>
+    <li>It remembers the callsign and 4-character grid read from decoded messages such as "CQ callsign grid". If none is found, it uses the grid from an earlier contact with the same station.</li>
+    <li>A grid recorded by WSJT-X is never changed.</li>
+    <li>For callsigns containing "/" (portable operation and the like), only decodes and contacts within 30 minutes of the contact are used.</li>
+    <li>Only decodes received while RigLink JP was running are remembered. They are stored on this Mac only (up to 5000 stations, 90 days) and are not sent anywhere.</li>
+    <li>A filled grid is marked "Filled" in the Grid column of the Log Link list. The number of stations remembered from decodes is shown below the list.</li>
+    <li>Contacts that could not be filled are sent to HamLogJP with the grid left empty.</li>
   </ul>
   <h2>When the connection is lost</h2>
   <p>When the connection to the radio is lost, the Operation screen shows recovery steps. Follow them to check the USB cable, the radio's power and the port, then connect again.</p>
