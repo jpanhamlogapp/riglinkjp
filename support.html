@@ -148,6 +148,22 @@
     <li>補ったグリッドは、「ログ連携」の一覧のグリッドの欄に「補完」と表示されます。一覧の下に、受信で覚えている局の数が出ます。</li>
     <li>補えなかった交信は、グリッドが空のまま HamLogJP へ送られます。</li>
   </ul>
+  <h2>無線機をつながずに WSJT-X のログを HamLogJP へ送る(バージョン 1.0.4 から。ライト以上)</h2>
+  <ul>
+    <li>RigLink JP が対応していない無線機でも、WSJT-X で記録した交信を HamLogJP へ送れます。無線機の接続はいりません。</li>
+    <li>WSJT-X の「Settings → Reporting → UDP Server」を 127.0.0.1・2237 にすると、交信を記録するたびに「ログ連携」の一時ログへ入ります。</li>
+    <li>「ログ連携」の「WSJT-X で交信を記録したら、自動で HamLogJP へ送る」をオンにすると、ボタンを押さなくても送ります(既定はオフ)。</li>
+    <li>これまでの交信は、「運用ログ」メニューの「WSJT-X のログファイルを読み込む…」で、WSJT-X のログファイル(wsjtx_log.adi)から足せます。読み込む前に、件数・期間・すでにある交信の数を確認できます。すでにある交信は足しません。</li>
+    <li>無線機をつないでいないときは、交信の記録に入れるリグ名と出力を「ログ連携」で入力できます。WSJT-X が記録した値は変えません。</li>
+    <li>対象のモードは FT8・FT4・JT65 です。</li>
+  </ul>
+  <h2>「/」の無いコールサイン宛ての呼び出しを目立たせる(バージョン 1.0.4 から)</h2>
+  <ul>
+    <li>自局のコールサインに「/P」などを付けて運用しているとき、相手が「/」の部分を付けずに呼んできた行は、WSJT-X では自局宛ての色になりません。</li>
+    <li>RigLink JP の「WSJT-X 詳細」と iPad・iPhone の表示では、そうした行をだいだい色の地と点線の枠で表示し、「/P なし」の札を付けます。Rx Frequency の欄にも出します。</li>
+    <li>「WSJT-X 詳細」の「自局宛ての呼び出し」に、呼んできた局・宛て先・周波数・回数をまとめて表示します。「/ の無いコールサイン宛ての呼び出しも自局宛てとして知らせる」で切り替えられます(既定はオン)。</li>
+    <li>表示するだけです。RigLink JP から WSJT-X へは何も送りません。応答は WSJT-X でその行をダブルクリックしてください。</li>
+  </ul>
   <h2>接続が切れたとき</h2>
   <p>無線機との接続が切れると、「運用」の画面に復旧の手順が表示されます。手順に沿って、USB ケーブル・無線機の電源・ポートを確かめてから、接続し直してください。</p>
   <h2>画面</h2>
@@ -290,6 +306,22 @@
     <li>Only decodes received while RigLink JP was running are remembered. They are stored on this Mac only (up to 5000 stations, 90 days) and are not sent anywhere.</li>
     <li>A filled grid is marked "Filled" in the Grid column of the Log Link list. The number of stations remembered from decodes is shown below the list.</li>
     <li>Contacts that could not be filled are sent to HamLogJP with the grid left empty.</li>
+  </ul>
+  <h2>Sending WSJT-X logs to HamLogJP without connecting a radio (from version 1.0.4; Lite or higher)</h2>
+  <ul>
+    <li>Even with a radio that RigLink JP does not support, QSOs logged in WSJT-X can be sent to HamLogJP. No radio connection is needed.</li>
+    <li>Set WSJT-X "Settings → Reporting → UDP Server" to 127.0.0.1 and 2237, and each QSO you log is added to the temporary log in Log Link.</li>
+    <li>Turn on "Send to HamLogJP automatically when a QSO is logged in WSJT-X" in Log Link to send without pressing the button (off by default).</li>
+    <li>Earlier QSOs can be added from the WSJT-X log file (wsjtx_log.adi) with "Import a WSJT-X log file…" in the "Operating log" menu. Before importing you can check the number of QSOs, the period and how many are already in the log. QSOs already in the log are not added again.</li>
+    <li>While no radio is connected, you can enter the rig name and power to add to QSO records in Log Link. Values recorded by WSJT-X are not changed.</li>
+    <li>Supported modes are FT8, FT4 and JT65.</li>
+  </ul>
+  <h2>Highlighting calls to your callsign without the "/" part (from version 1.0.4)</h2>
+  <ul>
+    <li>When you operate with "/P" or a similar part added to your callsign and a station calls you without it, WSJT-X does not color the line as addressed to you.</li>
+    <li>In WSJT-X Details in RigLink JP and in the iPad and iPhone display, such lines get an orange background, a dashed outline and a "without /P" badge. They also appear in Rx Frequency.</li>
+    <li>"Calls to you" in WSJT-X Details lists the calling stations with the callsign they used, the frequency and the count. It can be switched with "Also treat calls to your callsign without the "/" part as calls to you" (on by default).</li>
+    <li>Display only. RigLink JP sends nothing to WSJT-X. To answer, double-click the line in WSJT-X.</li>
   </ul>
   <h2>When the connection is lost</h2>
   <p>When the connection to the radio is lost, the Operation screen shows recovery steps. Follow them to check the USB cable, the radio's power and the port, then connect again.</p>
