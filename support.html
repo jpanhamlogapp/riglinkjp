@@ -164,6 +164,14 @@
     <li>「WSJT-X 詳細」の「自局宛ての呼び出し」に、呼んできた局・宛て先・周波数・回数をまとめて表示します。「/ の無いコールサイン宛ての呼び出しも自局宛てとして知らせる」で切り替えられます(既定はオン)。</li>
     <li>表示するだけです。RigLink JP から WSJT-X へは何も送りません。応答は WSJT-X でその行をダブルクリックしてください。</li>
   </ul>
+  <h2>SWR の目安の表示(FT-891。バージョン 1.0.5 から)</h2>
+  <ul>
+    <li>FT-891 で送信すると、Mac の「ダッシュボード」の詳細メーターと、iPad・iPhone の表示に、SWR の数値と「良好／注意／高い」、棒グラフ(目盛り 1・1.5・2・3・∞)を表示します。受信に戻ると、前回の送信の値として薄く表示します。</li>
+    <li><strong>参考値です。</strong>無線機が返すメーターの値(0〜255)を、ダミーロードでの実測をもとに SWR の目安に直しています。調整や判断は、無線機本体のメーターや SWR 計で確かめてください。</li>
+    <li>実測したのは 1.9・3.5・3.8・7・18・21・24・28・50 MHz 帯です。10 MHz 帯と 14 MHz 帯は前後のバンドからの推定で、画面に「このバンドは実測なしの推定」と表示します。</li>
+    <li>値はおよそ 0.1〜0.2 刻みで変わります。SWR 3 より上は確かめていません。</li>
+    <li>表示するだけです。無線機へ送る命令は増えていません。FT-891 以外の機種では、今までどおりメーターの値(0〜255)を表示します。</li>
+  </ul>
   <h2>接続が切れたとき</h2>
   <p>無線機との接続が切れると、「運用」の画面に復旧の手順が表示されます。手順に沿って、USB ケーブル・無線機の電源・ポートを確かめてから、接続し直してください。</p>
   <h2>画面</h2>
@@ -322,6 +330,14 @@
     <li>In WSJT-X Details in RigLink JP and in the iPad and iPhone display, such lines get an orange background, a dashed outline and a "without /P" badge. They also appear in Rx Frequency.</li>
     <li>"Calls to you" in WSJT-X Details lists the calling stations with the callsign they used, the frequency and the count. It can be switched with "Also treat calls to your callsign without the "/" part as calls to you" (on by default).</li>
     <li>Display only. RigLink JP sends nothing to WSJT-X. To answer, double-click the line in WSJT-X.</li>
+  </ul>
+  <h2>SWR estimate display (FT-891; from version 1.0.5)</h2>
+  <ul>
+    <li>When you transmit with an FT-891, the detailed meters on the Mac Dashboard and the iPad and iPhone display show an SWR figure, a Good / Caution / High label and a bar (marks at 1, 1.5, 2, 3 and ∞). After you return to receive, the value from the last transmission stays, dimmed.</li>
+    <li><strong>For reference only.</strong> The meter value returned by the radio (0–255) is converted to an SWR estimate based on dummy-load measurements. Check with the radio's own meter or an SWR meter before adjusting or deciding.</li>
+    <li>The 1.9, 3.5, 3.8, 7, 18, 21, 24, 28 and 50 MHz bands were measured. The 10 MHz and 14 MHz bands are interpolated from the neighboring bands, and the screen shows "Estimated for this band (not measured)".</li>
+    <li>The value changes in steps of about 0.1–0.2. Values above SWR 3 were not verified.</li>
+    <li>Display only. No commands were added to those sent to the radio. For radios other than the FT-891, the meter value (0–255) is shown as before.</li>
   </ul>
   <h2>When the connection is lost</h2>
   <p>When the connection to the radio is lost, the Operation screen shows recovery steps. Follow them to check the USB cable, the radio's power and the port, then connect again.</p>
